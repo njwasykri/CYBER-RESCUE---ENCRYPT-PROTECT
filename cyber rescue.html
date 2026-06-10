@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Rescue - Encrypt & Protect</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background: #050505;
+  color: #fff600;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 246, 0, 0.18), transparent 22%),
+    radial-gradient(circle at 80% 80%, rgba(0, 170, 255, 0.16), transparent 22%),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: auto, auto, 42px 42px, 42px 42px;
+  pointer-events: none;
+  z-index: -2;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, #fff600 3px, transparent 4px);
+  background-size: 60px 60px;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 22px;
+}
+
+.center {
+  max-width: 1250px;
+  margin: auto;
+}
+
+.arcade-title {
+  text-align: center;
+  margin-top: 18px;
+}
+
+.arcade-title h1 {
+  font-size: 46px;
+  color: #fff600;
+  text-shadow:
+    4px 4px 0 #004cff,
+    0 0 18px rgba(255,246,0,0.9);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.arcade-title p {
+  color: #fff;
+  font-size: 18px;
+}
+
+.card {
+  background: rgba(0, 20, 70, 0.92);
+  border: 4px solid #fff600;
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow:
+    0 0 0 5px #004cff,
+    0 0 25px rgba(255,246,0,0.4);
+}
+
+.start-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.menu-box {
+  text-align: center;
+  cursor: pointer;
+  min-height: 190px;
+  transition: 0.25s;
+}
+
+.menu-box:hover {
+  transform: scale(1.03);
+  background: rgba(0, 70, 160, 0.95);
+}
+
+.menu-box h2 {
+  font-size: 32px;
+  color: #fff;
+  text-shadow: 3px 3px 0 #ff006e;
+}
+
+.menu-box p {
+  color: #dff4ff;
+}
+
+.badge {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #fff600;
+  color: #051024;
+  font-weight: 900;
+  font-size: 13px;
+  box-shadow: 3px 3px 0 #ff006e;
+}
+
+label {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 7px;
+  color: #fff;
+  font-weight: 900;
+}
+
+select,
+input {
+  width: 100%;
+  padding: 13px;
+  border-radius: 12px;
+  border: 3px solid #fff600;
+  background: #020817;
+  color: #fff;
+  font-size: 15px;
+  outline: none;
+}
+
+input::placeholder {
+  color: #9db5df;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+  padding: 13px 18px;
+  border-radius: 14px;
+  background: #fff600;
+  color: #07111f;
+  font-weight: 900;
+  font-size: 15px;
+  box-shadow: 4px 4px 0 #004cff;
+  transition: 0.18s;
+}
+
+button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #ff006e;
+}
+
+button.secondary {
+  background: #00b7ff;
+  color: #fff;
+}
+
+button.danger {
+  background: #ff006e;
+  color: #fff;
+}
+
+button.success {
+  background: #2cff70;
+  color: #06111e;
+}
+
+button.dark {
+  background: #151515;
+  color: #fff600;
+  border: 2px solid #fff600;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 22px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.sticky-timer-grid {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(5, 5, 5, 0.92);
+  backdrop-filter: blur(8px);
+  border: 3px solid #fff600;
+  border-radius: 22px;
+  padding: 12px;
+  box-shadow:
+    0 0 0 4px #004cff,
+    0 0 25px rgba(255,246,0,0.45);
+}
+
+.sticky-timer-grid .stat {
+  margin-bottom: 0;
+}
+
+.stat {
+  background: #071b5c;
+  border: 3px solid #00b7ff;
+  border-radius: 18px;
+  padding: 14px;
+  text-align: center;
+}
+
+.stat h3 {
+  margin: 0;
+  font-size: 28px;
+  color: #fff600;
+}
+
+.stat p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.notice {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 15px;
+  background: #073f91;
+  border: 3px solid #00b7ff;
+  color: #fff;
+}
+
+.notice.error {
+  background: #6f0031;
+  border-color: #ff006e;
+}
+
+.progress-wrap {
+  margin: 18px 0;
+}
+
+.progress-text {
+  display: flex;
+  justify-content: space-between;
+  color: #fff;
+  font-size: 14px;
+  margin-bottom: 8px;
+  font-weight: 900;
+}
+
+.progress-bar {
+  height: 22px;
+  background: #020817;
+  border: 3px solid #fff600;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: repeating-linear-gradient(
+    45deg,
+    #fff600,
+    #fff600 12px,
+    #ffb700 12px,
+    #ffb700 24px
+  );
+  transition: 0.4s;
+}
+
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 13px;
+  margin-top: 15px;
+}
+
+.mini-card {
+  background: #06143f;
+  border: 3px solid #00b7ff;
+  border-radius: 18px;
+  padding: 13px;
+  min-height: 105px;
+}
+
+.mini-card h4 {
+  margin: 0 0 7px;
+  color: #fff600;
+}
+
+.mini-card p {
+  margin: 4px 0;
+  color: #fff;
+  font-size: 13px;
+}
+
+.mini-card.solved {
+  border-color: #2cff70;
+  background: #07351c;
+}
+
+.mini-card.stolen {
+  border-color: #ff006e;
+  background: #43001e;
+}
+
+.mini-card.active {
+  border-color: #fff600;
+  box-shadow: 0 0 18px rgba(255,246,0,0.8);
+}
+
+.plaintext {
+  background: #020817;
+  padding: 18px;
+  border-radius: 18px;
+  border: 3px solid #fff600;
+  margin: 14px 0;
+  text-align: center;
+}
+
+.plaintext h2 {
+  margin: 0;
+  color: #fff;
+  letter-spacing: 3px;
+  font-size: 34px;
+}
+
+.letter-track {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.letter-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  border: 3px solid #00b7ff;
+  background: #071b5c;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 900;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.letter-box.current {
+  border-color: #fff600;
+  background: #3d3900;
+  box-shadow: 0 0 15px rgba(255,246,0,0.8);
+}
+
+.letter-box.done {
+  border-color: #2cff70;
+  background: #07351c;
+}
+
+.wheel-area {
+  display: grid;
+  grid-template-columns: 370px 1fr;
+  gap: 20px;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.wheel-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.caesar-wheel {
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  position: relative;
+  background:
+    radial-gradient(circle, #020817 0 22%, #fff600 23% 25%, #004cff 26% 46%, #fff600 47% 50%, #081a5a 51% 100%);
+  border: 6px solid #fff600;
+  box-shadow:
+    0 0 0 6px #004cff,
+    0 0 30px rgba(255,246,0,0.5);
+}
+
+.wheel-letter {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  margin-left: -15px;
+  margin-top: -15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 14px;
+  user-select: none;
+}
+
+.outer-letter {
+  color: #fff600;
+}
+
+.inner-letter {
+  color: #fff;
+  background: rgba(0,0,0,0.35);
+  border-radius: 50%;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.inner-letter:hover {
+  background: #fff600;
+  color: #051024;
+  border-color: #ff006e;
+  transform: scale(1.15);
+}
+
+.wheel-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 122px;
+  height: 122px;
+  margin-left: -61px;
+  margin-top: -61px;
+  background: #020817;
+  border: 5px solid #fff600;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.wheel-center strong {
+  font-size: 29px;
+  color: #fff600;
+}
+
+.wheel-center span {
+  font-size: 11px;
+  color: #fff;
+  text-align: center;
+}
+
+.wheel-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.answer-panel {
+  background: #020817;
+  border: 3px solid #00b7ff;
+  border-radius: 18px;
+  padding: 18px;
+}
+
+.answer-panel h3 {
+  color: #fff600;
+  margin-top: 0;
+}
+
+.current-task {
+  background: #071b5c;
+  border-radius: 14px;
+  padding: 14px;
+  color: #fff;
+  font-size: 18px;
+  margin-bottom: 14px;
+  border: 3px solid #fff600;
+}
+
+.current-task strong {
+  color: #fff600;
+  font-size: 30px;
+}
+
+.answer-output {
+  min-height: 58px;
+  background: #071b5c;
+  border: 3px solid #fff600;
+  border-radius: 14px;
+  padding: 14px;
+  color: #fff;
+  font-size: 24px;
+  letter-spacing: 2px;
+  word-break: break-word;
+}
+
+.small {
+  font-size: 13px;
+  color: #dff4ff;
+}
+
+.pacman-runner {
+  height: 44px;
+  position: relative;
+  overflow: hidden;
+  margin: 15px auto 5px;
+  max-width: 760px;
+}
+
+.pacman {
+  position: absolute;
+  left: -55px;
+  top: 5px;
+  width: 34px;
+  height: 34px;
+  background: #fff600;
+  border-radius: 50%;
+  clip-path: polygon(100% 0, 45% 50%, 100% 100%, 0 100%, 0 0);
+  animation: runPac 5s linear infinite, mouth 0.25s infinite alternate;
+}
+
+.ghost {
+  position: absolute;
+  top: 7px;
+  width: 30px;
+  height: 32px;
+  background: #ff006e;
+  border-radius: 15px 15px 4px 4px;
+  animation: runGhost 5s linear infinite;
+}
+
+.ghost::before,
+.ghost::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.ghost::before {
+  left: 7px;
+}
+
+.ghost::after {
+  right: 7px;
+}
+
+.ghost.g2 {
+  background: #00b7ff;
+  animation-delay: 0.55s;
+}
+
+.ghost.g3 {
+  background: #ff9d00;
+  animation-delay: 1.1s;
+}
+
+@keyframes runPac {
+  from { left: -55px; }
+  to { left: 105%; }
+}
+
+@keyframes runGhost {
+  from { left: -130px; }
+  to { left: 105%; }
+}
+
+@keyframes mouth {
+  from {
+    clip-path: polygon(100% 0, 45% 50%, 100% 100%, 0 100%, 0 0);
+  }
+  to {
+    clip-path: polygon(100% 30%, 48% 50%, 100% 70%, 0 100%, 0 0);
+  }
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99;
+  padding: 20px;
+}
+
+.modal-content {
+  width: min(560px, 100%);
+  background: #06143f;
+  border: 5px solid #fff600;
+  border-radius: 25px;
+  padding: 25px;
+  text-align: center;
+  box-shadow:
+    0 0 0 6px #004cff,
+    0 0 35px rgba(255,246,0,0.5);
+}
+
+.modal-content h2 {
+  color: #fff600;
+  text-shadow: 3px 3px 0 #004cff;
+}
+
+.modal-content.danger-modal {
+  border-color: #ff006e;
+  box-shadow:
+    0 0 0 6px #5600ff,
+    0 0 35px rgba(255,0,110,0.5);
+}
+
+.modal-result {
+  text-align: left;
+  background: #020817;
+  border: 3px solid #00b7ff;
+  border-radius: 15px;
+  padding: 15px;
+  line-height: 1.8;
+  color: white;
+}
+
+.modal-result b {
+  color: #fff600;
+}
+
+@media (max-width: 950px) {
+  .dashboard,
+  .wheel-area {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .page {
+    padding: 14px;
+  }
+
+  .arcade-title h1 {
+    font-size: 31px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stats-grid,
+  .card-list {
+    grid-template-columns: 1fr;
+  }
+
+  .sticky-timer-grid {
+    top: 0;
+    padding: 8px;
+  }
+
+  .sticky-timer-grid .stat h3 {
+    font-size: 22px;
+  }
+
+  .sticky-timer-grid .stat p {
+    font-size: 11px;
+  }
+
+  .caesar-wheel {
+    width: 290px;
+    height: 290px;
+  }
+
+  .wheel-letter {
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<section id="startPage" class="page">
+  <div class="center">
+    <div class="arcade-title">
+      <h1>CYBER RESCUE - ENCRYPT & PROTECT</h1>
+      <p>Caesar Cipher Mission</p>
+
+      <div class="pacman-runner">
+        <div class="pacman"></div>
+        <div class="ghost"></div>
+        <div class="ghost g2"></div>
+        <div class="ghost g3"></div>
+      </div>
+    </div>
+
+    <div class="start-grid">
+      <div class="card menu-box" onclick="goSetup()">
+        <h2>START STUDENT MISSION</h2>
+        <p>Hi students! Goodluck on your mission and please be alert that hacker attacks every 4 minutes.</p>
+        <span class="badge">PLAY GAME</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="setupPage" class="page hidden">
+  <div class="center">
+    <div class="topbar">
+      <div>
+        <span class="badge">OFFLINE SETUP</span>
+        <h1>Choose Mission</h1>
+      </div>
+      <button class="secondary" onclick="backToStart()">Back</button>
+    </div>
+
+      <label>Choose Session</label>
+      <select id="sessionSelect">
+        <option value="1">Session 1</option>
+        <option value="2">Session 2</option>
+        <option value="3">Session 3</option>
+        <option value="4">Session 4</option>
+      </select>
+
+      <label>Choose Team</label>
+      <select id="teamSelect">
+        <option value="1">Team 1</option>
+        <option value="2">Team 2</option>
+        <option value="3">Team 3</option>
+      </select>
+
+      <div class="btn-row">
+        <button onclick="startGame()">Start 15-Minute Mission</button>
+        <button class="danger" onclick="resetThisLaptop()">Reset This Laptop Data</button>
+      </div>
+
+      <div id="setupMessage"></div>
+    </div>
+  </div>
+</section>
+
+<section id="gamePage" class="page hidden">
+  <div class="center">
+    <div class="topbar">
+      <div>
+        <span class="badge">STUDENT MISSION</span>
+        <h1 id="gameTitle">Cyber Rescue Mission</h1>
+        <p class="small" id="gameSubTitle"></p>
+      </div>
+
+      <div class="btn-row">
+        <button class="secondary" onclick="goSetupFromGame()">Back</button>
+        <button class="dark" id="pauseBtn" onclick="togglePause()">Pause</button>
+        <button class="danger" onclick="resetCurrentTeam()">Reset Team</button>
+      </div>
+    </div>
+
+    <div class="stats-grid sticky-timer-grid">
+      <div class="stat">
+        <h3 id="overallTimer">15:00</h3>
+        <p>Overall Time Left</p>
+      </div>
+
+      <div class="stat">
+        <h3 id="nextAttackTimer">04:00</h3>
+        <p>Next Hacker Attack</p>
+      </div>
+
+      <div class="stat">
+        <h3 id="attackCountStat">0</h3>
+        <p>Hacker Attacks</p>
+      </div>
+
+      <div class="stat">
+        <h3 id="scoreStat">0</h3>
+        <p>Team Score</p>
+      </div>
+    </div>
+
+    <div class="dashboard">
+      <div>
+        <div class="stats-grid">
+          <div class="stat">
+            <h3 id="solvedStat">0</h3>
+            <p>Solved</p>
+          </div>
+          <div class="stat">
+            <h3 id="leftStat">10</h3>
+            <p>Cards Left</p>
+          </div>
+          <div class="stat">
+            <h3 id="stolenStat">0</h3>
+            <p>Stolen</p>
+          </div>
+          <div class="stat">
+            <h3 id="pointValueTop">0</h3>
+            <p>Current Points</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Insert Physical Card Code</h2>
+          <p class="small">
+            Students can only use the code written on the physical card.
+            The system will not show card code list or answer.
+          </p>
+
+          <label>Card Code</label>
+          <input id="cardCodeInput" placeholder="Enter your physical card code">
+
+          <div class="btn-row">
+            <button onclick="loadCardByCode()">Open Card</button>
+            <button class="secondary" onclick="clearCurrentCard()">Clear</button>
+          </div>
+
+          <div id="cardMessage"></div>
+
+          <div id="challengeArea" class="hidden" style="margin-top:20px;">
+            <span id="difficultyBadge" class="badge"></span>
+
+            <div class="plaintext">
+              <p class="small">Plaintext to Encrypt</p>
+              <h2 id="plaintextText"></h2>
+              <div id="letterTrack" class="letter-track"></div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat">
+                <h3 id="shiftValue">0</h3>
+                <p>Selected Shift</p>
+              </div>
+              <div class="stat">
+                <h3 id="targetShiftValue">?</h3>
+                <p>Target Shift</p>
+              </div>
+              <div class="stat">
+                <h3 id="pointValue">0</h3>
+                <p>Points</p>
+              </div>
+              <div class="stat">
+                <h3 id="currentCardStatus">OPEN</h3>
+                <p>Status</p>
+              </div>
+            </div>
+
+            <div class="wheel-area">
+              <div>
+                <div class="wheel-wrap">
+                  <div id="caesarWheel" class="caesar-wheel">
+                    <div class="wheel-center">
+                      <strong id="centerShift">0</strong>
+                      <span>ROTATE<br>WHEEL</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="wheel-controls">
+                  <button onclick="rotateWheel(-1)">◀ Left</button>
+                  <button onclick="rotateWheel(1)">Right ▶</button>
+                </div>
+              </div>
+
+              <div class="answer-panel">
+                <h3>Encrypt One by One</h3>
+
+                <div class="current-task">
+                  Current plaintext letter:
+                  <br>
+                  <strong id="currentLetterDisplay">-</strong>
+                  <p class="small" id="currentInstruction">
+                    Rotate the wheel, then click the encrypted letter aligned with this plaintext letter.
+                  </p>
+                </div>
+
+                <label>Your Built Ciphertext</label>
+                <div id="builtAnswerDisplay" class="answer-output">-</div>
+
+                <div class="btn-row">
+                  <button class="secondary" onclick="undoLastLetter()">Backspace</button>
+                  <button class="secondary" onclick="clearBuiltAnswer()">Clear Answer</button>
+                  <button class="success" onclick="submitAnswer()">Submit Full Answer</button>
+                </div>
+
+                <div id="answerMessage"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px;">
+          <h2>Team Progress</h2>
+
+          <div class="progress-wrap">
+            <div class="progress-text">
+              <span id="progressText">0 / 10 solved</span>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div id="teamCardsList" class="card-list"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>Facilitator Scoreboard</h2>
+          <p class="small">
+            Facilitator can manually record this team result.
+          </p>
+
+          <div class="notice">
+            <b>Session:</b> <span id="recordSession">-</span><br>
+            <b>Team:</b> <span id="recordTeam">-</span><br>
+            <b>Score:</b> <span id="recordScore">0</span> points<br>
+            <b>Solved:</b> <span id="recordSolved">0</span> / 10<br>
+            <b>Stolen:</b> <span id="recordStolen">0</span><br>
+            <b>Cards Left:</b> <span id="recordLeft">10</span><br>
+            <b>Duration Used:</b> <span id="recordDuration">00:00</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px;">
+          <h2>Auto Hacker Rule</h2>
+          <p class="small">
+            Total gameplay is 15 minutes.<br><br>
+            Hacker attacks automatically every 4 minutes.<br><br>
+            Attack time: 04:00, 08:00 and 12:00<br><br>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="modal" class="modal hidden">
+  <div id="modalContent" class="modal-content">
+    <h2 id="modalTitle"></h2>
+    <div id="modalText"></div>
+    <button onclick="closeModal()">Okay</button>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "cyber_rescue_offline_4sessions_10cards_4min_v2";
+const TOTAL_GAME_SECONDS = 15 * 60;
+const ATTACK_INTERVAL_SECONDS = 4 * 60;
+const TOTAL_CARDS_PER_TEAM = 10;
+
+let currentSession = "1";
+let currentTeam = "1";
+let currentCardCode = null;
+
+let selectedShift = 0;
+let builtAnswer = "";
+let currentPlainIndex = 0;
+
+let gameTimer = null;
+let overallSecondsLeft = TOTAL_GAME_SECONDS;
+let nextAttackSecondsLeft = ATTACK_INTERVAL_SECONDS;
+let attacksDone = 0;
+let isPaused = false;
+let gameEnded = false;
+
+let audioStarted = false;
+let audioContext = null;
+let musicInterval = null;
+
+const challengeBank = {
+  "1": [
+    { text: "LOCK", shift: 3, points: 10, difficulty: "Easy" },
+    { text: "SAFE", shift: 4, points: 10, difficulty: "Easy" },
+    { text: "DATA", shift: 5, points: 15, difficulty: "Medium" },
+    { text: "CODE", shift: 6, points: 15, difficulty: "Medium" },
+    { text: "LOGIN", shift: 7, points: 20, difficulty: "Hard" },
+    { text: "VIRUS", shift: 8, points: 20, difficulty: "Hard" },
+    { text: "EMAIL", shift: 2, points: 10, difficulty: "Easy" },
+    { text: "TOKEN", shift: 5, points: 15, difficulty: "Medium" },
+    { text: "SERVER", shift: 9, points: 20, difficulty: "Hard" },
+    { text: "HACKER", shift: 10, points: 25, difficulty: "Expert" }
+  ],
+  "2": [
+    { text: "FILE", shift: 2, points: 10, difficulty: "Easy" },
+    { text: "KEY", shift: 3, points: 10, difficulty: "Easy" },
+    { text: "SCAN", shift: 4, points: 15, difficulty: "Medium" },
+    { text: "ALERT", shift: 5, points: 15, difficulty: "Medium" },
+    { text: "CLOUD", shift: 6, points: 20, difficulty: "Hard" },
+    { text: "GUARD", shift: 7, points: 20, difficulty: "Hard" },
+    { text: "BACKUP", shift: 3, points: 10, difficulty: "Easy" },
+    { text: "FILTER", shift: 6, points: 15, difficulty: "Medium" },
+    { text: "DEVICE", shift: 8, points: 20, difficulty: "Hard" },
+    { text: "ACCESS", shift: 11, points: 25, difficulty: "Expert" }
+  ],
+  "3": [
+    { text: "PASS", shift: 3, points: 10, difficulty: "Easy" },
+    { text: "WEB", shift: 5, points: 10, difficulty: "Easy" },
+    { text: "BUG", shift: 6, points: 15, difficulty: "Medium" },
+    { text: "FIRE", shift: 7, points: 15, difficulty: "Medium" },
+    { text: "WHEEL", shift: 8, points: 20, difficulty: "Hard" },
+    { text: "RESCUE", shift: 9, points: 20, difficulty: "Hard" },
+    { text: "PHISH", shift: 4, points: 10, difficulty: "Easy" },
+    { text: "BLOCK", shift: 6, points: 15, difficulty: "Medium" },
+    { text: "SECURE", shift: 7, points: 20, difficulty: "Hard" },
+    { text: "CAPTURE", shift: 12, points: 25, difficulty: "Expert" }
+  ],
+  "4": [
+    { text: "PIN", shift: 2, points: 10, difficulty: "Easy" },
+    { text: "OTP", shift: 3, points: 10, difficulty: "Easy" },
+    { text: "USER", shift: 4, points: 15, difficulty: "Medium" },
+    { text: "LINK", shift: 5, points: 15, difficulty: "Medium" },
+    { text: "ROUTER", shift: 6, points: 20, difficulty: "Hard" },
+    { text: "COOKIE", shift: 7, points: 20, difficulty: "Hard" },
+    { text: "CYBER", shift: 3, points: 10, difficulty: "Easy" },
+    { text: "SCRIPT", shift: 6, points: 15, difficulty: "Medium" },
+    { text: "THREAT", shift: 8, points: 20, difficulty: "Hard" },
+    { text: "FIREWALL", shift: 11, points: 25, difficulty: "Expert" }
+  ]
+};
+
+let cardData = {};
+let gameState = {};
+
+function generateCards() {
+  cardData = {};
+
+  for (let s = 1; s <= 4; s++) {
+    for (let t = 1; t <= 3; t++) {
+      for (let c = 1; c <= TOTAL_CARDS_PER_TEAM; c++) {
+        const code = `S${s}T${t}C${String(c).padStart(2, "0")}`;
+        const base = challengeBank[String(s)][c - 1];
+
+        cardData[code] = {
+          code: code,
+          session: String(s),
+          team: String(t),
+          number: c,
+          plaintext: base.text,
+          shift: base.shift,
+          points: base.points,
+          difficulty: base.difficulty,
+          answer: caesarEncrypt(base.text, base.shift)
+        };
+      }
+    }
+  }
+}
+
+function createDefaultState() {
+  const state = {};
+
+  Object.keys(cardData).forEach(code => {
+    state[code] = {
+      solved: false,
+      stolen: false,
+      submittedAnswer: ""
+    };
+  });
+
+  return state;
+}
+
+function loadState() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+
+  if (saved) {
+    gameState = JSON.parse(saved);
+
+    Object.keys(cardData).forEach(code => {
+      if (!gameState[code]) {
+        gameState[code] = {
+          solved: false,
+          stolen: false,
+          submittedAnswer: ""
+        };
+      }
+    });
+  } else {
+    gameState = createDefaultState();
+    saveState();
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+}
+
+function goSetup() {
+  playClickSound();
+
+  document.getElementById("startPage").classList.add("hidden");
+  document.getElementById("setupPage").classList.remove("hidden");
+  document.getElementById("gamePage").classList.add("hidden");
+}
+
+function backToStart() {
+  playClickSound();
+  stopGameTimer();
+
+  document.getElementById("startPage").classList.remove("hidden");
+  document.getElementById("setupPage").classList.add("hidden");
+  document.getElementById("gamePage").classList.add("hidden");
+}
+
+function goSetupFromGame() {
+  playClickSound();
+  stopGameTimer();
+
+  document.getElementById("gamePage").classList.add("hidden");
+  document.getElementById("setupPage").classList.remove("hidden");
+}
+
+function startGame() {
+  playClickSound();
+  startMusic();
+
+  currentSession = document.getElementById("sessionSelect").value;
+  currentTeam = document.getElementById("teamSelect").value;
+
+  overallSecondsLeft = TOTAL_GAME_SECONDS;
+  nextAttackSecondsLeft = ATTACK_INTERVAL_SECONDS;
+  attacksDone = 0;
+  isPaused = false;
+  gameEnded = false;
+
+  document.getElementById("pauseBtn").textContent = "Pause";
+
+  document.getElementById("gameTitle").textContent =
+    `SESSION ${currentSession} - TEAM ${currentTeam}`;
+
+  document.getElementById("gameSubTitle").textContent =
+    "Offline 15-minute mission. 10 cards. Hacker attacks every 4 minutes.";
+
+  document.getElementById("setupPage").classList.add("hidden");
+  document.getElementById("gamePage").classList.remove("hidden");
+
+  clearCurrentCard();
+  renderAll();
+  updateTimerDisplay();
+  startGameTimer();
+}
+
+function startGameTimer() {
+  stopGameTimer();
+
+  gameTimer = setInterval(() => {
+    if (isPaused || gameEnded) return;
+
+    overallSecondsLeft--;
+    nextAttackSecondsLeft--;
+
+    if (nextAttackSecondsLeft <= 0 && overallSecondsLeft > 0) {
+      autoHackerAttackCurrentTeam();
+      nextAttackSecondsLeft = ATTACK_INTERVAL_SECONDS;
+    }
+
+    if (overallSecondsLeft <= 0) {
+      overallSecondsLeft = 0;
+      nextAttackSecondsLeft = 0;
+      endGameMission("time");
+    }
+
+    updateTimerDisplay();
+  }, 1000);
+}
+
+function stopGameTimer() {
+  if (gameTimer) {
+    clearInterval(gameTimer);
+    gameTimer = null;
+  }
+}
+
+function updateTimerDisplay() {
+  document.getElementById("overallTimer").textContent = formatTime(overallSecondsLeft);
+  document.getElementById("nextAttackTimer").textContent = formatTime(nextAttackSecondsLeft);
+  document.getElementById("attackCountStat").textContent = attacksDone;
+}
+
+function formatTime(totalSeconds) {
+  totalSeconds = Math.max(0, totalSeconds);
+  const min = Math.floor(totalSeconds / 60);
+  const sec = totalSeconds % 60;
+  return `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+}
+
+function getDurationUsed() {
+  return TOTAL_GAME_SECONDS - overallSecondsLeft;
+}
+
+function togglePause() {
+  playClickSound();
+
+  if (gameEnded) return;
+
+  isPaused = !isPaused;
+
+  if (isPaused) {
+    document.getElementById("pauseBtn").textContent = "Resume";
+    pauseMusic();
+    showModal("GAME PAUSED", "Timer and music are paused. Click Resume to continue.");
+  } else {
+    document.getElementById("pauseBtn").textContent = "Pause";
+    startMusic();
+  }
+}
+
+function endGameMission(reason) {
+  if (gameEnded) return;
+
+  gameEnded = true;
+  stopGameTimer();
+  pauseMusic();
+  clearCurrentCard();
+  renderAll();
+
+  showFinalResult(reason);
+}
+
+function showFinalResult(reason) {
+  const stats = getTeamStats(currentSession, currentTeam);
+  const durationUsed = formatTime(getDurationUsed());
+
+  let title = "MISSION RESULT";
+
+  if (reason === "complete") {
+    title = "MISSION COMPLETE!";
+  }
+
+  if (reason === "time") {
+    title = "TIME IS UP!";
+  }
+
+  const html = `
+    <div class="modal-result">
+      <b>Session:</b> ${currentSession}<br>
+      <b>Team:</b> ${currentTeam}<br>
+      <b>Score:</b> ${stats.score} points<br>
+      <b>Cards Succeeded:</b> ${stats.solved} / ${TOTAL_CARDS_PER_TEAM}<br>
+      <b>Cards Stolen:</b> ${stats.stolen}<br>
+      <b>Cards Left:</b> ${stats.left}<br>
+      <b>Duration Used:</b> ${durationUsed}<br>
+      <b>Hacker Attacks:</b> ${attacksDone}
+    </div>
+    <p class="small">Facilitator can record this result manually.</p>
+  `;
+
+  showModal(title, html, reason === "time");
+}
+
+function showCardMessage(message, isError = false) {
+  document.getElementById("cardMessage").innerHTML =
+    `<div class="notice ${isError ? "error" : ""}">${message}</div>`;
+}
+
+function showAnswerMessage(message, isError = false) {
+  document.getElementById("answerMessage").innerHTML =
+    `<div class="notice ${isError ? "error" : ""}">${message}</div>`;
+}
+
+function showSetupMessage(message, isError = false) {
+  document.getElementById("setupMessage").innerHTML =
+    `<div class="notice ${isError ? "error" : ""}">${message}</div>`;
+}
+
+function loadCardByCode() {
+  if (gameEnded) {
+    showCardMessage("Mission has ended. No more cards can be answered.", true);
+    return;
+  }
+
+  if (isPaused) {
+    showCardMessage("Game is paused. Resume first.", true);
+    return;
+  }
+
+  playClickSound();
+
+  const code = document.getElementById("cardCodeInput").value.trim().toUpperCase();
+
+  if (!code) {
+    showCardMessage("Please enter the physical card code first.", true);
+    return;
+  }
+
+  if (!cardData[code]) {
+    showCardMessage("Invalid card code. Check the physical card again.", true);
+    playErrorSound();
+    return;
+  }
+
+  const card = cardData[code];
+
+  if (card.session !== currentSession || card.team !== currentTeam) {
+    showCardMessage(
+      `This card does not belong to Session ${currentSession}, Team ${currentTeam}.`,
+      true
+    );
+    playErrorSound();
+    return;
+  }
+
+  if (gameState[code].stolen) {
+    showCardMessage("This card has been stolen by hacker. You cannot answer it anymore.", true);
+    playErrorSound();
+    return;
+  }
+
+  if (gameState[code].solved) {
+    showCardMessage("This card has already been solved.", true);
+    playErrorSound();
+    return;
+  }
+
+  currentCardCode = code;
+  selectedShift = 0;
+  builtAnswer = "";
+  currentPlainIndex = 0;
+
+  renderChallenge(code);
+  renderTeamCards();
+
+  showCardMessage("Card opened. Rotate the wheel and encrypt the plaintext one by one.");
+}
+
+function renderChallenge(code) {
+  const card = cardData[code];
+
+  document.getElementById("challengeArea").classList.remove("hidden");
+  document.getElementById("difficultyBadge").textContent = `${card.difficulty} CARD`;
+  document.getElementById("plaintextText").textContent = card.plaintext;
+
+  document.getElementById("shiftValue").textContent = selectedShift;
+  document.getElementById("targetShiftValue").textContent = card.shift;
+  document.getElementById("pointValue").textContent = card.points;
+  document.getElementById("pointValueTop").textContent = card.points;
+  document.getElementById("currentCardStatus").textContent = "OPEN";
+  document.getElementById("answerMessage").innerHTML = "";
+
+  drawCaesarWheel();
+  updateBuiltAnswerDisplay();
+  renderLetterTrack();
+  updateCurrentLetterDisplay();
+}
+
+function clearCurrentCard() {
+  currentCardCode = null;
+  selectedShift = 0;
+  builtAnswer = "";
+  currentPlainIndex = 0;
+
+  document.getElementById("cardCodeInput").value = "";
+  document.getElementById("challengeArea").classList.add("hidden");
+  document.getElementById("cardMessage").innerHTML = "";
+  document.getElementById("answerMessage").innerHTML = "";
+  document.getElementById("pointValueTop").textContent = "0";
+
+  renderTeamCards();
+}
+
+function drawCaesarWheel() {
+  const wheel = document.getElementById("caesarWheel");
+  wheel.querySelectorAll(".wheel-letter").forEach(el => el.remove());
+
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const outerRadius = 140;
+  const innerRadius = 101;
+
+  for (let i = 0; i < 26; i++) {
+    const angle = (i / 26) * 360 - 90;
+    const rad = angle * Math.PI / 180;
+
+    const outer = document.createElement("div");
+    outer.className = "wheel-letter outer-letter";
+    outer.textContent = alphabet[i];
+    outer.style.transform =
+      `translate(${Math.cos(rad) * outerRadius}px, ${Math.sin(rad) * outerRadius}px)`;
+    wheel.appendChild(outer);
+
+    const shiftedIndex = (i + selectedShift) % 26;
+    const inner = document.createElement("div");
+    inner.className = "wheel-letter inner-letter";
+    inner.textContent = alphabet[shiftedIndex];
+    inner.style.transform =
+      `translate(${Math.cos(rad) * innerRadius}px, ${Math.sin(rad) * innerRadius}px)`;
+    inner.onclick = () => selectEncryptedLetter(alphabet[i], alphabet[shiftedIndex]);
+    wheel.appendChild(inner);
+  }
+
+  document.getElementById("centerShift").textContent = selectedShift;
+  document.getElementById("shiftValue").textContent = selectedShift;
+}
+
+function rotateWheel(direction) {
+  if (!currentCardCode) return;
+
+  if (isPaused || gameEnded) {
+    showAnswerMessage("Game is paused or ended.", true);
+    return;
+  }
+
+  playClickSound();
+
+  selectedShift += direction;
+
+  if (selectedShift < 0) selectedShift = 25;
+  if (selectedShift > 25) selectedShift = 0;
+
+  drawCaesarWheel();
+}
+
+function selectEncryptedLetter(plainLetterOnWheel, encryptedLetter) {
+  if (!currentCardCode) return;
+
+  if (isPaused || gameEnded) {
+    showAnswerMessage("Game is paused or ended.", true);
+    return;
+  }
+
+  const card = cardData[currentCardCode];
+  const plain = card.plaintext.toUpperCase();
+
+  skipSpacesInPlaintext();
+
+  if (currentPlainIndex >= plain.length) {
+    showAnswerMessage("All letters already encrypted. Submit your full answer.");
+    return;
+  }
+
+  const currentPlainLetter = plain[currentPlainIndex];
+
+  if (plainLetterOnWheel !== currentPlainLetter) {
+    showAnswerMessage(
+      `Wrong wheel position. Current plaintext letter is ${currentPlainLetter}.`,
+      true
+    );
+    playErrorSound();
+    return;
+  }
+
+  builtAnswer += encryptedLetter;
+  currentPlainIndex++;
+
+  skipSpacesInPlaintext();
+
+  playClickSound();
+  updateBuiltAnswerDisplay();
+  renderLetterTrack();
+  updateCurrentLetterDisplay();
+
+  showAnswerMessage("Letter added. Continue to the next plaintext letter.");
+}
+
+function skipSpacesInPlaintext() {
+  if (!currentCardCode) return;
+
+  const plain = cardData[currentCardCode].plaintext.toUpperCase();
+
+  while (currentPlainIndex < plain.length && plain[currentPlainIndex] === " ") {
+    builtAnswer += " ";
+    currentPlainIndex++;
+  }
+}
+
+function updateBuiltAnswerDisplay() {
+  document.getElementById("builtAnswerDisplay").textContent =
+    builtAnswer.length > 0 ? builtAnswer : "-";
+}
+
+function updateCurrentLetterDisplay() {
+  if (!currentCardCode) {
+    document.getElementById("currentLetterDisplay").textContent = "-";
+    return;
+  }
+
+  const plain = cardData[currentCardCode].plaintext.toUpperCase();
+
+  if (currentPlainIndex >= plain.length) {
+    document.getElementById("currentLetterDisplay").textContent = "DONE";
+    document.getElementById("currentInstruction").textContent =
+      "All letters are encrypted. Submit your full answer.";
+    return;
+  }
+
+  document.getElementById("currentLetterDisplay").textContent = plain[currentPlainIndex];
+  document.getElementById("currentInstruction").textContent =
+    "Rotate the wheel, then click the encrypted letter aligned with this plaintext letter.";
+}
+
+function renderLetterTrack() {
+  if (!currentCardCode) return;
+
+  const plain = cardData[currentCardCode].plaintext.toUpperCase();
+  const track = document.getElementById("letterTrack");
+
+  track.innerHTML = "";
+
+  for (let i = 0; i < plain.length; i++) {
+    const box = document.createElement("div");
+    box.className = "letter-box";
+    box.textContent = plain[i] === " " ? "␠" : plain[i];
+
+    if (i < currentPlainIndex) {
+      box.classList.add("done");
+    }
+
+    if (i === currentPlainIndex) {
+      box.classList.add("current");
+    }
+
+    track.appendChild(box);
+  }
+}
+
+function undoLastLetter() {
+  if (!currentCardCode) return;
+
+  if (isPaused || gameEnded) {
+    showAnswerMessage("Game is paused or ended.", true);
+    return;
+  }
+
+  if (builtAnswer.length === 0 || currentPlainIndex === 0) {
+    showAnswerMessage("No letter to remove.", true);
+    return;
+  }
+
+  playClickSound();
+
+  builtAnswer = builtAnswer.slice(0, -1);
+  currentPlainIndex = Math.max(0, currentPlainIndex - 1);
+
+  const plain = cardData[currentCardCode].plaintext.toUpperCase();
+
+  while (currentPlainIndex > 0 && plain[currentPlainIndex] === " ") {
+    currentPlainIndex--;
+    builtAnswer = builtAnswer.slice(0, -1);
+  }
+
+  updateBuiltAnswerDisplay();
+  renderLetterTrack();
+  updateCurrentLetterDisplay();
+  showAnswerMessage("Last letter removed.");
+}
+
+function clearBuiltAnswer() {
+  if (!currentCardCode) return;
+
+  if (isPaused || gameEnded) {
+    showAnswerMessage("Game is paused or ended.", true);
+    return;
+  }
+
+  playClickSound();
+
+  builtAnswer = "";
+  currentPlainIndex = 0;
+
+  updateBuiltAnswerDisplay();
+  renderLetterTrack();
+  updateCurrentLetterDisplay();
+  showAnswerMessage("Answer cleared. Start encrypting again.");
+}
+
+function submitAnswer() {
+  if (isPaused || gameEnded) {
+    showAnswerMessage("Game is paused or ended.", true);
+    return;
+  }
+
+  playClickSound();
+
+  if (!currentCardCode) {
+    showAnswerMessage("Open a physical card first.", true);
+    return;
+  }
+
+  const card = cardData[currentCardCode];
+  const state = gameState[currentCardCode];
+
+  if (state.stolen) {
+    showAnswerMessage("This card has been stolen. You cannot submit it anymore.", true);
+    playErrorSound();
+    return;
+  }
+
+  if (state.solved) {
+    showAnswerMessage("This card is already solved.", true);
+    playErrorSound();
+    return;
+  }
+
+  const userAnswer = normalizeAnswer(builtAnswer);
+  const correctAnswer = normalizeAnswer(card.answer);
+
+  if (!userAnswer) {
+    showAnswerMessage("Please build your full ciphertext first.", true);
+    playErrorSound();
+    return;
+  }
+
+  if (currentPlainIndex < card.plaintext.length) {
+    showAnswerMessage("You have not encrypted all letters yet.", true);
+    playErrorSound();
+    return;
+  }
+
+  if (selectedShift !== card.shift) {
+    showAnswerMessage("Your wheel shift is not correct. Rotate the wheel to the correct shift.", true);
+    playErrorSound();
+    return;
+  }
+
+  if (userAnswer === correctAnswer) {
+    state.solved = true;
+    state.submittedAnswer = userAnswer;
+
+    saveState();
+    playSuccessSound();
+
+    showAnswerMessage(`Correct! ${card.points} points added.`);
+    showModal("CARD SUCCESS!", `Correct encryption. Team earned ${card.points} points.`);
+
+    clearCurrentCard();
+    renderAll();
+    checkIfTeamFinished();
+  } else {
+    showAnswerMessage("Incorrect full ciphertext. Clear or backspace and try again.", true);
+    playErrorSound();
+  }
+}
+
+function autoHackerAttackCurrentTeam() {
+  attacksDone++;
+
+  const available = getTeamCodes(currentSession, currentTeam).filter(code =>
+    !gameState[code].solved && !gameState[code].stolen
+  );
+
+  if (available.length === 0) {
+    renderAll();
+    updateTimerDisplay();
+    checkIfTeamFinished();
+
+    showModal(
+      "HACKER ATTACK!",
+      "Hacker attacked, but no available card was left to steal.",
+      true
+    );
+    return;
+  }
+
+  const randomCode = available[Math.floor(Math.random() * available.length)];
+
+  gameState[randomCode].stolen = true;
+  saveState();
+
+  if (currentCardCode === randomCode) {
+    clearCurrentCard();
+  }
+
+  renderAll();
+  updateTimerDisplay();
+  playAttackSound();
+
+  showModal(
+    "HACKER ATTACK!",
+    "Hacker has stolen 1 unanswered card from your team. That card cannot be answered anymore.",
+    true
+  );
+
+  checkIfTeamFinished();
+}
+
+function checkIfTeamFinished() {
+  if (gameEnded) return;
+
+  const stats = getTeamStats(currentSession, currentTeam);
+
+  if (stats.solved + stats.stolen >= TOTAL_CARDS_PER_TEAM) {
+    endGameMission("complete");
+  }
+}
+
+function resetCurrentTeam() {
+  playClickSound();
+
+  const confirmReset = confirm(
+    `Reset Session ${currentSession}, Team ${currentTeam}? This will clear solved and stolen cards for this team only.`
+  );
+
+  if (!confirmReset) return;
+
+  const codes = getTeamCodes(currentSession, currentTeam);
+
+  codes.forEach(code => {
+    gameState[code] = {
+      solved: false,
+      stolen: false,
+      submittedAnswer: ""
+    };
+  });
+
+  saveState();
+  clearCurrentCard();
+  renderAll();
+
+  overallSecondsLeft = TOTAL_GAME_SECONDS;
+  nextAttackSecondsLeft = ATTACK_INTERVAL_SECONDS;
+  attacksDone = 0;
+  gameEnded = false;
+  isPaused = false;
+  updateTimerDisplay();
+
+  showModal("TEAM RESET", `Session ${currentSession}, Team ${currentTeam} has been reset.`);
+}
+
+function resetThisLaptop() {
+  const confirmReset = confirm(
+    "Reset all saved progress on this laptop/browser?"
+  );
+
+  if (!confirmReset) return;
+
+  localStorage.removeItem(STORAGE_KEY);
+  gameState = createDefaultState();
+  saveState();
+
+  showSetupMessage("This laptop data has been reset.");
+}
+
+function getTeamCodes(session, team) {
+  return Object.keys(cardData).filter(code =>
+    cardData[code].session === String(session) &&
+    cardData[code].team === String(team)
+  );
+}
+
+function getTeamStats(session, team) {
+  const codes = getTeamCodes(session, team);
+
+  let solved = 0;
+  let stolen = 0;
+  let score = 0;
+
+  codes.forEach(code => {
+    if (gameState[code].solved) {
+      solved++;
+      score += cardData[code].points;
+    }
+
+    if (gameState[code].stolen) {
+      stolen++;
+    }
+  });
+
+  return {
+    solved,
+    stolen,
+    score,
+    total: codes.length,
+    left: codes.length - solved - stolen
+  };
+}
+
+function renderStats() {
+  const stats = getTeamStats(currentSession, currentTeam);
+
+  document.getElementById("scoreStat").textContent = stats.score;
+  document.getElementById("solvedStat").textContent = stats.solved;
+  document.getElementById("leftStat").textContent = stats.left;
+  document.getElementById("stolenStat").textContent = stats.stolen;
+
+  document.getElementById("recordSession").textContent = currentSession;
+  document.getElementById("recordTeam").textContent = currentTeam;
+  document.getElementById("recordScore").textContent = stats.score;
+  document.getElementById("recordSolved").textContent = stats.solved;
+  document.getElementById("recordStolen").textContent = stats.stolen;
+  document.getElementById("recordLeft").textContent = stats.left;
+  document.getElementById("recordDuration").textContent = formatTime(getDurationUsed());
+
+  const percent = Math.round((stats.solved / stats.total) * 100);
+
+  document.getElementById("progressText").textContent = `${stats.solved} / ${stats.total} solved`;
+  document.getElementById("progressPercent").textContent = `${percent}%`;
+  document.getElementById("progressFill").style.width = `${percent}%`;
+}
+
+function renderTeamCards() {
+  const list = document.getElementById("teamCardsList");
+  const codes = getTeamCodes(currentSession, currentTeam);
+
+  list.innerHTML = "";
+
+  codes.forEach((code, index) => {
+    const card = cardData[code];
+    const state = gameState[code];
+
+    let className = "mini-card";
+    let status = "Available";
+
+    if (state.solved) {
+      className += " solved";
+      status = "Solved";
+    }
+
+    if (state.stolen) {
+      className += " stolen";
+      status = "Stolen";
+    }
+
+    if (currentCardCode === code) {
+      className += " active";
+      status = "Opened";
+    }
+
+    list.innerHTML += `
+      <div class="${className}">
+        <h4>Card ${index + 1}</h4>
+        <p><b>Status:</b> ${status}</p>
+        <p><b>Level:</b> ${card.difficulty}</p>
+        <p><b>Points:</b> ${card.points}</p>
+      </div>
+    `;
+  });
+}
+
+function renderAll() {
+  renderStats();
+  renderTeamCards();
+}
+
+function caesarEncrypt(text, shift) {
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  let output = "";
+
+  text = text.toUpperCase();
+
+  for (let char of text) {
+    if (alphabet.includes(char)) {
+      const index = alphabet.indexOf(char);
+      const newIndex = (index + shift) % 26;
+      output += alphabet[newIndex];
+    } else {
+      output += char;
+    }
+  }
+
+  return output;
+}
+
+function normalizeAnswer(text) {
+  return text.toUpperCase().replace(/\s+/g, " ").trim();
+}
+
+function showModal(title, content, danger = false) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalText").innerHTML = content;
+
+  const modalBox = document.getElementById("modalContent");
+
+  if (danger) {
+    modalBox.classList.add("danger-modal");
+  } else {
+    modalBox.classList.remove("danger-modal");
+  }
+
+  document.getElementById("modal").classList.remove("hidden");
+}
+
+function closeModal() {
+  playClickSound();
+  document.getElementById("modal").classList.add("hidden");
+}
+
+function ensureAudio() {
+  if (!audioContext) {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  }
+
+  if (audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+}
+
+function playTone(freq, duration, type = "square", volume = 0.05) {
+  ensureAudio();
+
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.type = type;
+  osc.frequency.value = freq;
+
+  gain.gain.setValueAtTime(volume, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + duration);
+
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+
+  osc.start();
+  osc.stop(audioContext.currentTime + duration);
+}
+
+function playClickSound() {
+  try {
+    playTone(520, 0.07, "square", 0.035);
+  } catch (e) {}
+}
+
+function playSuccessSound() {
+  try {
+    playTone(660, 0.08, "square", 0.06);
+    setTimeout(() => playTone(880, 0.08, "square", 0.06), 90);
+    setTimeout(() => playTone(1040, 0.12, "square", 0.06), 180);
+  } catch (e) {}
+}
+
+function playErrorSound() {
+  try {
+    playTone(160, 0.15, "sawtooth", 0.06);
+    setTimeout(() => playTone(120, 0.15, "sawtooth", 0.06), 130);
+  } catch (e) {}
+}
+
+function playAttackSound() {
+  try {
+    playTone(260, 0.12, "sawtooth", 0.07);
+    setTimeout(() => playTone(180, 0.12, "sawtooth", 0.07), 110);
+    setTimeout(() => playTone(90, 0.2, "sawtooth", 0.07), 220);
+  } catch (e) {}
+}
+
+function startMusic() {
+  if (audioStarted && musicInterval) return;
+
+  try {
+    ensureAudio();
+    audioStarted = true;
+
+    const melody = [
+      262, 330, 392, 523,
+      392, 330, 262, 196,
+      220, 262, 330, 440,
+      392, 330, 294, 262
+    ];
+
+    let index = 0;
+
+    musicInterval = setInterval(() => {
+      if (!isPaused && !gameEnded) {
+        const note = melody[index % melody.length];
+        playTone(note, 0.08, "square", 0.025);
+        index++;
+      }
+    }, 190);
+  } catch (e) {}
+}
+
+function pauseMusic() {
+  if (musicInterval) {
+    clearInterval(musicInterval);
+    musicInterval = null;
+  }
+
+  audioStarted = false;
+}
+
+generateCards();
+loadState();
+drawCaesarWheel();
+</script>
+
+</body>
+</html>
